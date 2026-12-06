@@ -2,10 +2,10 @@
 
 public class Book
 {
+    public string UniqueIdentifier { get; set; }
     public string Title { get; set; }
     public string Author { get; set; }
     public DateOnly PublishDate { get; set; }
-    public string UniqueIdentifier { get; set; }
     
     public BookStatus BookStatus { get; private set; }
 
@@ -27,5 +27,5 @@ public class Book
         return true;
     }
 
-    public override string ToString() => $"{UniqueIdentifier} - {Title} - {Author} - {PublishDate} - {BookStatus}";
+    public override string ToString() => $"{UniqueIdentifier} - \"{Title}\" - {Author} - {PublishDate} - {BookStatus}";
 }

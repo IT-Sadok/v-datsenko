@@ -18,10 +18,10 @@ public class InMemoryBookRepository : IBookRepository
         return _books.GetValueOrDefault(uniqeIdentifier);
     }
 
-    public Book? GetBookByAuthor(string author)
+    public List<Book> GetBooksByAuthor(string author)
     {
         var books = GetBooks();
-        return books.FirstOrDefault(b => b.Author == author);
+        return books.Where(b => b.Author == author).ToList();
     }
 
     public Book? GetBookByTitle(string title)
@@ -47,18 +47,5 @@ public class InMemoryBookRepository : IBookRepository
         
         _books.Remove(uniqeIdentifier);
         return book;
-    }
-
-    public Book? UpdateBook(Book book)
-    {
-        var foundBook = GetBook(book.UniqueIdentifier);
-        if(foundBook is null)
-            return  null;
-        
-        foundBook.Title = book.Title;
-        foundBook.Author = book.Author;
-        foundBook.PublishDate = book.PublishDate;
-        
-        return foundBook;
     }
 }

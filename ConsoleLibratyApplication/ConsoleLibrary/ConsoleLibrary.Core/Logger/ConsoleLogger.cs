@@ -4,13 +4,13 @@ public class ConsoleLogger : ILogger
 {
     public void Log(string message)
     {
-        Console.WriteLine(message);
+        Console.WriteLine($"[Information] - {message}");
     }
 
     public void LogError(string message)
     {
         Console.ForegroundColor = ConsoleColor.Red;
-        Console.WriteLine(message);
+        Console.WriteLine($"[Error] - {message}");
         Console.ResetColor();
     }
 }

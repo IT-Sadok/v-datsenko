@@ -32,7 +32,7 @@ public class LibraryService
         }
     }
 
-    public Book? SearchBookByAuthor(string author) => _bookRepository.GetBookByAuthor(author);
+    public List<Book> SearchBooksByAuthor(string author) => _bookRepository.GetBooksByAuthor(author);
 
     public Book? SearchBookByTitle(string title) => _bookRepository.GetBookByTitle(title);
     

@@ -1,6 +1,7 @@
 ﻿using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
-using Messages = ConsoleLibrary.Constants.Constants.UserMessages;
+using Messages = ConsoleLibrary.Core.Constants.Constants.UserMessages;
+using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
 
 namespace ConsoleLibrary.Commands;
 
@@ -13,13 +14,13 @@ public class ShowAllBooksCommand : IMenuCommand
         _libraryService = libraryService;
     }
 
-    public string Message => "Show all books";
+    public string Message => Titles.ShowAllBooksTitle;
 
     public void Execute()
     {
         var books =  _libraryService.GetAllBooks();
         ConsoleOutput.DisplayBookList(books);
-        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }
 }

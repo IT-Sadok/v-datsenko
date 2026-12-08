@@ -1,37 +1,47 @@
-﻿using ConsoleLibrary.Core.Services;
+﻿using ConsoleLibrary.Core.Entities;
+using ConsoleLibrary.Core.Exceptions;
+using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
-using Messages = ConsoleLibrary.Constants.Constants.UserMessages;
+using Messages = ConsoleLibrary.Core.Constants.Constants.UserMessages;
+using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
 
 namespace ConsoleLibrary.Commands;
 
 public class DeleteBookCommand : IMenuCommand
 {
     private readonly LibraryService _libraryService;
+    private readonly UserErrorMessagesService _errorMessagesService;
 
-    public DeleteBookCommand(LibraryService libraryService)
+    public DeleteBookCommand(LibraryService libraryService, UserErrorMessagesService errorMessagesService)
     {
         _libraryService = libraryService;
+        _errorMessagesService = errorMessagesService;
     }
 
-    public string Message => "Delete a book";
+    public string Message => Titles.DeleteBookTitle;
 
     public void Execute()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueIdToDeleteMessage, true);
         
         var uniqueIdentifier = Console.ReadLine();
-        var deletedBook = _libraryService.DeleteBook(uniqueIdentifier);
-        
-        if(deletedBook is null)
+
+        Book deletedBook;
+        try
         {
-            ConsoleOutput.DisplayRedMessage(Messages.BookDoesNotExistMessage, true);
+            deletedBook = _libraryService.DeleteBook(uniqueIdentifier);
         }
-        else
+        catch (UserOperationException operationException)
         {
-            ConsoleOutput.DisplayMessage(Messages.BookDeletedMessage, true);
+            ConsoleOutput.DisplayRedMessage(_errorMessagesService.GetMessageByErrorCodeOrDefault(operationException.ErrorCode), true);
+            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
+            Console.ReadKey();
+            return;
         }
         
-        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+        ConsoleOutput.DisplayMessage(Messages.BookDeletedMessage, true);
+        ConsoleOutput.DisplayBook(deletedBook, indentLine: true);
+        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }
 }

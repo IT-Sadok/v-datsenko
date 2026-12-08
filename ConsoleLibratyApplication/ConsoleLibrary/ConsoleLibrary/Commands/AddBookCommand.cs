@@ -1,21 +1,25 @@
 ﻿using System.Globalization;
 using ConsoleLibrary.Core.Entities;
+using ConsoleLibrary.Core.Exceptions;
 using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
-using Messages = ConsoleLibrary.Constants.Constants.UserMessages;
+using Messages = ConsoleLibrary.Core.Constants.Constants.UserMessages;
+using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
 
 namespace ConsoleLibrary.Commands;
 
 public class AddBookCommand : IMenuCommand
 {
     private readonly LibraryService _libraryService;
+    private readonly UserErrorMessagesService _errorMessagesService;
 
-    public AddBookCommand(LibraryService libraryService)
+    public AddBookCommand(LibraryService libraryService, UserErrorMessagesService errorMessagesService)
     {
         _libraryService = libraryService;
+        _errorMessagesService = errorMessagesService;
     }
 
-    public string Message => "Add a new book";
+    public string Message => Titles.AddBookTitle;
 
     public void Execute()
     {
@@ -40,26 +44,29 @@ public class AddBookCommand : IMenuCommand
             ConsoleOutput.DisplayMessage(Messages.EnterBookPublishDateMessage, true);
             publishDateString = Console.ReadLine();
         }
-        Console.Clear();
 
-        var result = _libraryService.AddBook(new Book()
+        Book addedBook;
+        try
         {
-            UniqueIdentifier = uniqueIdentifier,
-            Title = title,
-            Author = author,
-            PublishDate = publishDate
-        });
-
-        if (!result)
+            addedBook = _libraryService.AddBook(new Book()
+            {
+                UniqueIdentifier = uniqueIdentifier,
+                Title = title,
+                Author = author,
+                PublishDate = publishDate
+            });
+        }
+        catch (UserOperationException operationException)
         {
-            ConsoleOutput.DisplayRedMessage(Messages.BookWasntAddedMessage);
-            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+            ConsoleOutput.DisplayRedMessage(_errorMessagesService.GetMessageByErrorCodeOrDefault(operationException.ErrorCode), true);
+            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
             Console.ReadKey();
             return;
         }
             
-        ConsoleOutput.DisplayMessage(Messages.BookSuccessfullyAddedMessage);
-        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+        ConsoleOutput.DisplayMessage(Messages.BookSuccessfullyAddedMessage, true);
+        ConsoleOutput.DisplayBook(addedBook, indentLine: true);
+        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }
 }

@@ -1,5 +1,6 @@
 ﻿using ConsoleLibrary.Core.Entities;
 using ConsoleLibrary.Core.Exceptions;
+using ErrorCodes = ConsoleLibrary.Core.Constants.Constants.ErrorCodes;
 
 namespace ConsoleLibrary.Core.Repositories;
 
@@ -13,9 +14,9 @@ public class InMemoryBookRepository : IBookRepository
         return books;
     }
 
-    public Book? GetBook(string uniqeIdentifier)
+    public Book? GetBook(string uniqueIdentifier)
     {
-        return _books.GetValueOrDefault(uniqeIdentifier);
+        return _books.GetValueOrDefault(uniqueIdentifier);
     }
 
     public List<Book> GetBooksByAuthor(string author)
@@ -33,19 +34,37 @@ public class InMemoryBookRepository : IBookRepository
     public Book CreateBook(Book book)
     {
         if(!_books.TryAdd(book.UniqueIdentifier, book))
-            throw new DuplicateItemException($"Book with identifier {book.UniqueIdentifier} already exists");
+            throw new UserOperationException(ErrorCodes.BookAlreadyExists, $"Book with identifier {book.UniqueIdentifier} already exists");
             
         return book;
     }
 
-    public Book? DeleteBook(string uniqeIdentifier)
+    public Book DeleteBook(string uniqueIdentifier)
     {
-        var book = GetBook(uniqeIdentifier);
+        var book = GetBook(uniqueIdentifier);
         
         if(book is null)
-            return null;
+            throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
         
-        _books.Remove(uniqeIdentifier);
+        _books.Remove(uniqueIdentifier);
         return book;
+    }
+
+    public Book UpdateBook(Book book)
+    {
+        var storedBook = GetBook(book.UniqueIdentifier);
+        
+        if(storedBook is null)
+            throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {book.UniqueIdentifier} doesn't exist");
+
+        if (ReferenceEquals(storedBook, book))
+            return book;
+        
+        storedBook.Author = book.Author;
+        storedBook.Title = book.Title;
+        storedBook.PublishDate = book.PublishDate;
+        storedBook.BookStatus =  book.BookStatus;
+        
+        return storedBook;
     }
 }

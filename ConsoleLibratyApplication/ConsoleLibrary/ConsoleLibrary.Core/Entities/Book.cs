@@ -7,7 +7,7 @@ public class Book
     public string Author { get; set; }
     public DateOnly PublishDate { get; set; }
     
-    public BookStatus BookStatus { get; private set; }
+    public BookStatus BookStatus { get; set; }
 
     public bool TryBorrow()
     {

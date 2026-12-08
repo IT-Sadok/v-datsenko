@@ -1,6 +1,7 @@
 ﻿using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
-using Messages = ConsoleLibrary.Constants.Constants.UserMessages;
+using Messages = ConsoleLibrary.Core.Constants.Constants.UserMessages;
+using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
 
 namespace ConsoleLibrary.Commands;
 
@@ -13,7 +14,7 @@ public class SearchBookByTitleCommand : IMenuCommand
         _libraryService = libraryService;
     }
 
-    public string Message => "Search a book by a title";
+    public string Message => Titles.SearchBookByTitleTitle;
 
     public void Execute()
     {
@@ -33,14 +34,15 @@ public class SearchBookByTitleCommand : IMenuCommand
         var foundBook = _libraryService.SearchBookByTitle(title);
         if (foundBook is null)
         {
-            ConsoleOutput.DisplayRedMessage(Messages.BookDoesNotExistMessage, true);
+            ConsoleOutput.DisplayRedMessage(Messages.BookWithTitleNotFoundMessage, true);
         }
         else
         {
-            ConsoleOutput.DisplayMessage(foundBook.ToString());
+            ConsoleOutput.DisplayMessage(Messages.BookSuccessfullyWasFoundMessage, true);
+            ConsoleOutput.DisplayBook(foundBook, true);
         }
 
-        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }
 }

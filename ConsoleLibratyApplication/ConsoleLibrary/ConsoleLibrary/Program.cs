@@ -21,9 +21,11 @@ class Program
     
     static void RegisterDependencies(ServiceCollection services)
     {
-        services.AddSingleton<IBookRepository, InMemoryBookRepository>();
+        services.AddSingleton<JsonFileStorage>();
+        services.AddSingleton<IBookRepository, JsonBookRepository>();
         services.AddSingleton<LibraryService>();
-        services.AddSingleton<ILogger, ConsoleLogger>();
+        services.AddSingleton<ILogger, FileLogger>();
+        services.AddSingleton<UserErrorMessagesService>();
         services.AddSingleton<Menu>();
         services.AddSingleton<LibraryApplication>();
     }

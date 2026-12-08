@@ -4,18 +4,24 @@ namespace ConsoleLibrary.UI;
 
 public static class ConsoleOutput
 {
-    public static void DisplayMessage(string message, bool clear = false)
+    public static void DisplayMessage(string message, bool clear = false, bool indentLine = false)
     {
         if(clear)
             Console.Clear();
         
+        if(indentLine)
+            Console.WriteLine();
+        
         Console.WriteLine(message);
     }
     
-    public static void DisplayRedMessage(string message, bool clear = false)
+    public static void DisplayRedMessage(string message, bool clear = false, bool indentLine = false)
     {
         if(clear)
             Console.Clear();
+        
+        if(indentLine)
+            Console.WriteLine();
         
         Console.ForegroundColor = ConsoleColor.Red;
         Console.WriteLine(message);
@@ -29,5 +35,16 @@ public static class ConsoleOutput
         {
             DisplayMessage(book.ToString());
         }
+    }
+
+    public static void DisplayBook(Book book, bool indentLine = false)
+    {
+        if(indentLine)
+            Console.WriteLine();
+        
+        DisplayMessage($"Unique identifier - {book.UniqueIdentifier}");
+        DisplayMessage($"Title - {book.Title}");
+        DisplayMessage($"Author - {book.Author}");
+        DisplayMessage($"Publish date - {book.PublishDate}");
     }
 }

@@ -18,41 +18,72 @@ public class LibraryService
 
     public List<Book> GetAllBooks() => _bookRepository.GetBooks().ToList();
 
-    public bool AddBook(Book book)
+    public Book AddBook(Book book)
     {
         try
         {
-            _bookRepository.CreateBook(book);
-            return true;
+            return _bookRepository.CreateBook(book);
         }
-        catch (DuplicateItemException ex)
+        catch (Exception ex)
         {
             _logger.LogError(ex.Message);
-            return false;
+            throw;
         }
     }
 
     public List<Book> SearchBooksByAuthor(string author) => _bookRepository.GetBooksByAuthor(author);
 
     public Book? SearchBookByTitle(string title) => _bookRepository.GetBookByTitle(title);
-    
-    public Book? DeleteBook(string uniqueIdentifier) => _bookRepository.DeleteBook(uniqueIdentifier);
-    
+
+    public Book DeleteBook(string uniqueIdentifier)
+    {
+        try
+        {
+            return _bookRepository.DeleteBook(uniqueIdentifier);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex.Message);
+            throw;
+        }
+    }
+
     public bool BorrowBook(string uniqueIdentifier)
     {
         var book = _bookRepository.GetBook(uniqueIdentifier);
         if(book is null)
-            return false;
+            throw new UserOperationException(Constants.Constants.ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
+        
+        var result = book.TryBorrow();
 
-        return book.TryBorrow();
+        UpdateBook(book);
+
+        return result;
     }
     
     public bool ReturnBook(string uniqueIdentifier)
     {
         var book = _bookRepository.GetBook(uniqueIdentifier);
         if(book is null)
-            return false;
+            throw new UserOperationException(Constants.Constants.ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
+        
+        var result = book.TryReturn();
 
-        return book.TryReturn();
+        UpdateBook(book);
+
+        return result;
+    }
+
+    private void UpdateBook(Book book)
+    {
+        try
+        {
+            _bookRepository.UpdateBook(book);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex.Message);
+            throw;
+        }
     }
 }

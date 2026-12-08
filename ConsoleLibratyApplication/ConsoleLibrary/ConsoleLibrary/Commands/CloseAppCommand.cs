@@ -1,8 +1,10 @@
-﻿namespace ConsoleLibrary.Commands;
+﻿using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
+
+namespace ConsoleLibrary.Commands;
 
 public class CloseAppCommand : IMenuCommand
 {
-    public string Message => "Close an application";
+    public string Message => Titles.CloseAppTitle;
 
     public void Execute()
     {

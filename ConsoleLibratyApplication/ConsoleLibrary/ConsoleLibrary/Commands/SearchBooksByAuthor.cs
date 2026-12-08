@@ -1,6 +1,7 @@
 ﻿using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
-using Messages = ConsoleLibrary.Constants.Constants.UserMessages;
+using Messages = ConsoleLibrary.Core.Constants.Constants.UserMessages;
+using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
 
 namespace ConsoleLibrary.Commands;
 
@@ -13,7 +14,7 @@ public class SearchBooksByAuthor : IMenuCommand
         _libraryService = libraryService;
     }
 
-    public string Message => "Search books by an author";
+    public string Message => Titles.SearchBookByAuthorTitle;
 
     public void Execute()
     {
@@ -23,7 +24,7 @@ public class SearchBooksByAuthor : IMenuCommand
         while(string.IsNullOrWhiteSpace(author))
         {
             ConsoleOutput.DisplayRedMessage(Messages.InputErrorMessage);
-            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToTryAgainMessage);
+            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToTryAgainMessage, indentLine: true);
             Console.ReadKey();
             
             ConsoleOutput.DisplayMessage(Messages.EnterBookAuthorToSearchMessage, true);
@@ -33,7 +34,7 @@ public class SearchBooksByAuthor : IMenuCommand
         var foundBooks = _libraryService.SearchBooksByAuthor(author);
         ConsoleOutput.DisplayBookList(foundBooks);
 
-        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage);
+        ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }
 }

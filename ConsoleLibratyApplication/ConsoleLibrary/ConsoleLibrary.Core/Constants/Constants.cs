@@ -41,6 +41,14 @@ public static class Constants
         public const string BookNotAvailable =  "The Book isn't available!";
         public const string BookAlreadyAvailable =  "The book cannot be returned, as it has already been available!";
         public const string BookWithTitleNotFoundMessage = "Book with the given title does not exist!";
+        
+        private static Dictionary<string, string> _errorMessageByErrorCode = new()
+        {
+            [ErrorCodes.BookAlreadyExists] = BookWithIdentifierAlreadyExistsMessage,
+            [ErrorCodes.BookDoesNotExist] = BookDoesNotExistMessage,
+        };
+        
+        public static string GetMessageByErrorCodeOrDefault(string code) => _errorMessageByErrorCode.GetValueOrDefault(code, CommonErrorMessage);
     }
     
     public static class ErrorCodes

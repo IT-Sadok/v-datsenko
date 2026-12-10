@@ -16,7 +16,7 @@ public class LibraryService
         _logger = logger;
     }
 
-    public List<Book> GetAllBooks() => _bookRepository.GetBooks().ToList();
+    public ICollection<Book> GetAllBooks() => _bookRepository.GetBooks().ToList();
 
     public Book AddBook(Book book)
     {
@@ -31,7 +31,7 @@ public class LibraryService
         }
     }
 
-    public List<Book> SearchBooksByAuthor(string author) => _bookRepository.GetBooksByAuthor(author);
+    public ICollection<Book> SearchBooksByAuthor(string author) => _bookRepository.GetBooksByAuthor(author);
 
     public Book? SearchBookByTitle(string title) => _bookRepository.GetBookByTitle(title);
 
@@ -50,26 +50,28 @@ public class LibraryService
 
     public bool BorrowBook(string uniqueIdentifier)
     {
-        var book = _bookRepository.GetBook(uniqueIdentifier);
+        var book = _bookRepository.GetBookById(uniqueIdentifier);
         if(book is null)
             throw new UserOperationException(Constants.Constants.ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
         
         var result = book.TryBorrow();
 
-        UpdateBook(book);
+        if(result)
+            UpdateBook(book);
 
         return result;
     }
     
     public bool ReturnBook(string uniqueIdentifier)
     {
-        var book = _bookRepository.GetBook(uniqueIdentifier);
+        var book = _bookRepository.GetBookById(uniqueIdentifier);
         if(book is null)
             throw new UserOperationException(Constants.Constants.ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
         
         var result = book.TryReturn();
-
-        UpdateBook(book);
+        
+        if(result)
+            UpdateBook(book);
 
         return result;
     }

@@ -1,6 +1,7 @@
 ﻿using ConsoleLibrary.Core.Logger;
 using ConsoleLibrary.Core.Repositories;
 using ConsoleLibrary.Core.Services;
+using ConsoleLibrary.Core.Storages;
 using ConsoleLibrary.UI;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -21,11 +22,10 @@ class Program
     
     static void RegisterDependencies(ServiceCollection services)
     {
-        services.AddSingleton<JsonFileStorage>();
+        services.AddSingleton<IBookStorage, JsonFileBookStorage>();
         services.AddSingleton<IBookRepository, JsonBookRepository>();
         services.AddSingleton<LibraryService>();
         services.AddSingleton<ILogger, FileLogger>();
-        services.AddSingleton<UserErrorMessagesService>();
         services.AddSingleton<Menu>();
         services.AddSingleton<LibraryApplication>();
     }

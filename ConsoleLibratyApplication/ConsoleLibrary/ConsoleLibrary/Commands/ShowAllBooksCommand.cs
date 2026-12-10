@@ -19,7 +19,7 @@ public class ShowAllBooksCommand : IMenuCommand
     public void Execute()
     {
         var books =  _libraryService.GetAllBooks();
-        ConsoleOutput.DisplayBookList(books);
+        ConsoleOutput.DisplayBooks(books);
         ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();
     }

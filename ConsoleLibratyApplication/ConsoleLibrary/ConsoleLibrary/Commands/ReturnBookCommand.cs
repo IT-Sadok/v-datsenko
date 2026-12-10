@@ -9,12 +9,10 @@ namespace ConsoleLibrary.Commands;
 public class ReturnBookCommand : IMenuCommand
 {
     private readonly LibraryService _libraryService;
-    private readonly UserErrorMessagesService _errorMessagesService;
 
-    public ReturnBookCommand(LibraryService libraryService, UserErrorMessagesService errorMessagesService)
+    public ReturnBookCommand(LibraryService libraryService)
     {
         _libraryService = libraryService;
-        _errorMessagesService = errorMessagesService;
     }
 
     public string Message => Titles.ReturnBookTitle;
@@ -31,7 +29,7 @@ public class ReturnBookCommand : IMenuCommand
         }
         catch (UserOperationException operationException)
         {
-            ConsoleOutput.DisplayRedMessage(_errorMessagesService.GetMessageByErrorCodeOrDefault(operationException.ErrorCode), true);
+            ConsoleOutput.DisplayRedMessage(Messages.GetMessageByErrorCodeOrDefault(operationException.ErrorCode), true);
             ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
             Console.ReadKey();
             return;

@@ -2,7 +2,7 @@
 
 public class ConsoleLogger : ILogger
 {
-    public void Log(string message)
+    public void LogInformation(string message)
     {
         Console.WriteLine($"[Information] - {message}");
     }

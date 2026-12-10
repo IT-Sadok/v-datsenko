@@ -2,15 +2,15 @@
 using ConsoleLibrary.Core.Entities;
 using ConsoleLibrary.Core.Logger;
 
-namespace ConsoleLibrary.Core.Services;
+namespace ConsoleLibrary.Core.Storages;
 
-public class JsonFileStorage
+public class JsonFileBookStorage : IBookStorage
 {
     private const string FilePath = @"data\books.json";
     
     private readonly ILogger _logger;
     
-    public JsonFileStorage(ILogger logger)
+    public JsonFileBookStorage(ILogger logger)
     {
         _logger = logger;
     }

@@ -2,6 +2,6 @@
 
 public interface ILogger
 {
-    void Log(string message);
+    void LogInformation(string message);
     void LogError(string message);
 }

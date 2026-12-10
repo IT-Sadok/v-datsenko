@@ -32,7 +32,7 @@ public class SearchBooksByAuthor : IMenuCommand
         }
         
         var foundBooks = _libraryService.SearchBooksByAuthor(author);
-        ConsoleOutput.DisplayBookList(foundBooks);
+        ConsoleOutput.DisplayBooks(foundBooks);
 
         ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToGoBackMessage, indentLine: true);
         Console.ReadKey();

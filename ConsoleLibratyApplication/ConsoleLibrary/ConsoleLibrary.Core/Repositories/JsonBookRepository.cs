@@ -1,33 +1,33 @@
 ﻿using ConsoleLibrary.Core.Entities;
 using ConsoleLibrary.Core.Exceptions;
-using ConsoleLibrary.Core.Services;
+using ConsoleLibrary.Core.Storages;
 using ErrorCodes = ConsoleLibrary.Core.Constants.Constants.ErrorCodes;
 
 namespace ConsoleLibrary.Core.Repositories;
 
 public class JsonBookRepository : IBookRepository
 {
-    private readonly JsonFileStorage _storage;
+    private readonly IBookStorage _bookStorage;
     private readonly Dictionary<string, Book> _books;
 
-    public JsonBookRepository(JsonFileStorage jsonFileStorage)
+    public JsonBookRepository(IBookStorage bookStorage)
     {
-        _storage = jsonFileStorage;
-        _books = _storage.LoadBooksFromFile();
+        _bookStorage = bookStorage;
+        _books = _bookStorage.LoadBooksFromFile();
     }
 
-    public IEnumerable<Book> GetBooks()
+    public ICollection<Book> GetBooks()
     {
         var books = _books.Values;
         return books;
     }
 
-    public Book? GetBook(string uniqueIdentifier)
+    public Book? GetBookById(string uniqueIdentifier)
     {
         return _books.GetValueOrDefault(uniqueIdentifier);
     }
 
-    public List<Book> GetBooksByAuthor(string author)
+    public ICollection<Book> GetBooksByAuthor(string author)
     {
         var books = GetBooks();
         return books.Where(b => b.Author == author).ToList();
@@ -51,7 +51,7 @@ public class JsonBookRepository : IBookRepository
 
     public Book DeleteBook(string uniqueIdentifier)
     {
-        var book = GetBook(uniqueIdentifier);
+        var book = GetBookById(uniqueIdentifier);
         
         if(book is null)
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
@@ -64,7 +64,7 @@ public class JsonBookRepository : IBookRepository
 
     public Book UpdateBook(Book book)
     {
-        var storedBook = GetBook(book.UniqueIdentifier);
+        var storedBook = GetBookById(book.UniqueIdentifier);
         
         if(storedBook is null)
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {book.UniqueIdentifier} doesn't exist");
@@ -88,6 +88,6 @@ public class JsonBookRepository : IBookRepository
 
     private void SaveState()
     {
-        _storage.SaveBooksToFile(_books);
+        _bookStorage.SaveBooksToFile(_books);
     }
 }

@@ -28,7 +28,7 @@ public static class ConsoleOutput
         Console.ResetColor();
     }
     
-    public static void DisplayBookList(List<Book> books)
+    public static void DisplayBooks(ICollection<Book> books)
     {
         DisplayMessage("The number of books is: " + books.Count, true);
         foreach (var book in books)

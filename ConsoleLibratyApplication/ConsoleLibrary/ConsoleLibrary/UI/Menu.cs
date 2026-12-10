@@ -8,17 +8,17 @@ public class Menu
 {
     private readonly Dictionary<int, IMenuCommand> _menuCommands;
     
-    public Menu(LibraryService libraryService, UserErrorMessagesService userErrorMessagesService)
+    public Menu(LibraryService libraryService)
     {
         _menuCommands = new()
         {
             { 1, new ShowAllBooksCommand(libraryService) },
-            { 2, new AddBookCommand(libraryService, userErrorMessagesService) },
-            { 3, new DeleteBookCommand(libraryService,  userErrorMessagesService) },
+            { 2, new AddBookCommand(libraryService) },
+            { 3, new DeleteBookCommand(libraryService) },
             { 4, new SearchBookByTitleCommand(libraryService) },
             { 5, new SearchBooksByAuthor(libraryService)},
-            { 6, new BorrowBookCommand(libraryService, userErrorMessagesService) },
-            { 7, new ReturnBookCommand(libraryService, userErrorMessagesService) },
+            { 6, new BorrowBookCommand(libraryService) },
+            { 7, new ReturnBookCommand(libraryService) },
             { 8, new CloseAppCommand()}
         };
     }

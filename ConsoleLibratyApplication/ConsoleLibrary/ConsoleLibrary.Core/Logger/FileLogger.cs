@@ -4,7 +4,7 @@ public class FileLogger : ILogger
 {
     private const string FilePath = @"data\logs.txt";
     
-    public void Log(string message)
+    public void LogInformation(string message)
     {
         WriteToFile($"[Information] - {message}\n");
     }

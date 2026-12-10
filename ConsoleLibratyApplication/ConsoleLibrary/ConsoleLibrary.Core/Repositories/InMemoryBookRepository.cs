@@ -8,18 +8,18 @@ public class InMemoryBookRepository : IBookRepository
 {
     private readonly Dictionary<string, Book> _books = new();
     
-    public IEnumerable<Book> GetBooks()
+    public ICollection<Book> GetBooks()
     {
         var books = _books.Values;
         return books;
     }
 
-    public Book? GetBook(string uniqueIdentifier)
+    public Book? GetBookById(string uniqueIdentifier)
     {
         return _books.GetValueOrDefault(uniqueIdentifier);
     }
 
-    public List<Book> GetBooksByAuthor(string author)
+    public ICollection<Book> GetBooksByAuthor(string author)
     {
         var books = GetBooks();
         return books.Where(b => b.Author == author).ToList();
@@ -41,7 +41,7 @@ public class InMemoryBookRepository : IBookRepository
 
     public Book DeleteBook(string uniqueIdentifier)
     {
-        var book = GetBook(uniqueIdentifier);
+        var book = GetBookById(uniqueIdentifier);
         
         if(book is null)
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
@@ -52,7 +52,7 @@ public class InMemoryBookRepository : IBookRepository
 
     public Book UpdateBook(Book book)
     {
-        var storedBook = GetBook(book.UniqueIdentifier);
+        var storedBook = GetBookById(book.UniqueIdentifier);
         
         if(storedBook is null)
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {book.UniqueIdentifier} doesn't exist");

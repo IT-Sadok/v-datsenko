@@ -4,9 +4,9 @@ namespace ConsoleLibrary.Core.Repositories;
 
 public interface IBookRepository
 {
-    IEnumerable<Book> GetBooks();
-    Book? GetBook(string uniqueIdentifier);
-    List<Book> GetBooksByAuthor(string author);
+    ICollection<Book> GetBooks();
+    Book? GetBookById(string uniqueIdentifier);
+    ICollection<Book> GetBooksByAuthor(string author);
     Book? GetBookByTitle(string title);
     Book CreateBook(Book book);
     Book DeleteBook(string uniqueIdentifier);

@@ -39,17 +39,17 @@ public class JsonBookRepository : IBookRepository
         return books.FirstOrDefault(b => b.Title == title);
     }
 
-    public Book CreateBook(Book book)
+    public async Task<Book> CreateBookAsync(Book book)
     {
         if(!_books.TryAdd(book.UniqueIdentifier, book))
             throw new UserOperationException(ErrorCodes.BookAlreadyExists, $"Book with identifier {book.UniqueIdentifier} already exists");
 
-        SaveState();
+        await SaveStateAsync();
             
         return book;
     }
 
-    public Book DeleteBook(string uniqueIdentifier)
+    public async Task<Book> DeleteBookAsync(string uniqueIdentifier)
     {
         var book = GetBookById(uniqueIdentifier);
         
@@ -57,24 +57,21 @@ public class JsonBookRepository : IBookRepository
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
         
         _books.Remove(uniqueIdentifier);
-        SaveState();
+        await SaveStateAsync();
         
         return book;
     }
 
-    public Book UpdateBook(Book book)
+    public async Task<Book> UpdateBookAsync(Book book)
     {
         if (!_books.ContainsKey(book.UniqueIdentifier))
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {book.UniqueIdentifier} doesn't exist");
         
         _books[book.UniqueIdentifier] = book;
-        SaveState();
+        await SaveStateAsync();
         return book;
 
     }
 
-    private void SaveState()
-    {
-        _bookStorage.SaveBooksToFile(_books);
-    }
+    private Task SaveStateAsync() => _bookStorage.SaveBooksToFileAsync(_books);
 }

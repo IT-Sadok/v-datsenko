@@ -12,6 +12,7 @@ public static class Constants
         public const string ReturnBookTitle = "Return a book";
         public const string SearchBookByTitleTitle = "Search a book by a title";
         public const string SearchBookByAuthorTitle = "Search a book by a author";
+        public const string SimulateConcurrentUpdatingBookTitleTitle = "Simulate concurrent updating book title";
     }
     
     public static class UserMessages
@@ -32,6 +33,7 @@ public static class Constants
         public const string EnterBookUniqueIdToReturnMessage = "Enter book unique id to return";
         public const string BookBorrowedMessage = "Book borrowed!";
         public const string BookReturnedMessage = "Book returned!";
+        public const string BookTitleWasSuccessfullyChangedMessage = "The book title was successfully changed!";
         
         //Error messages
         public const string InputErrorMessage = "Incorrect input!";

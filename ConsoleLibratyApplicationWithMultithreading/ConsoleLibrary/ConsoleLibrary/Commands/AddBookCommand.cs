@@ -19,7 +19,7 @@ public class AddBookCommand : IMenuCommand
 
     public string Message => Titles.AddBookTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueId, true);
         var uniqueIdentifier = Console.ReadLine();
@@ -46,7 +46,7 @@ public class AddBookCommand : IMenuCommand
         Book addedBook;
         try
         {
-            addedBook = _libraryService.AddBook(new Book()
+            addedBook = await _libraryService.AddBookAsync(new Book()
             {
                 UniqueIdentifier = uniqueIdentifier,
                 Title = title,

@@ -3,5 +3,5 @@
 public interface IMenuCommand
 {
     string Message { get; }
-    void Execute();
+    Task ExecuteAsync();
 }

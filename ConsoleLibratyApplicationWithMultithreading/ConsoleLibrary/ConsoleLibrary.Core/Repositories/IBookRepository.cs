@@ -8,7 +8,7 @@ public interface IBookRepository
     Book? GetBookById(string uniqueIdentifier);
     ICollection<Book> GetBooksByAuthor(string author);
     Book? GetBookByTitle(string title);
-    Book CreateBook(Book book);
-    Book DeleteBook(string uniqueIdentifier);
-    Book UpdateBook(Book book);
+    Task<Book> CreateBookAsync(Book book);
+    Task<Book> DeleteBookAsync(string uniqueIdentifier);
+    Task<Book> UpdateBookAsync(Book book);
 }

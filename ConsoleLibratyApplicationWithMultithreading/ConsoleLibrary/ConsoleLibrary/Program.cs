@@ -9,7 +9,7 @@ namespace ConsoleLibrary;
 
 class Program
 {
-    static void Main(string[] args)
+    static async Task Main(string[] args)
     {
         var services = new ServiceCollection();
         RegisterDependencies(services);
@@ -17,7 +17,7 @@ class Program
         var serviceProvider = services.BuildServiceProvider();
 
         var application = serviceProvider.GetRequiredService<LibraryApplication>();
-        application.Run();
+        await application.RunAsync();
     }
     
     static void RegisterDependencies(ServiceCollection services)

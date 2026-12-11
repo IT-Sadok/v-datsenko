@@ -17,7 +17,7 @@ public class BorrowBookCommand : IMenuCommand
 
     public string Message => Titles.BorrowBookTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueIdToBorrowMessage, true);
         
@@ -25,7 +25,7 @@ public class BorrowBookCommand : IMenuCommand
 
         bool result;
         try{
-            result = _libraryService.BorrowBook(uniqueIdentifier);
+            result = await _libraryService.BorrowBookAsync(uniqueIdentifier);
         }
         catch (UserOperationException operationException)
         {

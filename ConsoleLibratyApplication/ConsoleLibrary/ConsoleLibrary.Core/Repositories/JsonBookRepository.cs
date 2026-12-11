@@ -64,26 +64,13 @@ public class JsonBookRepository : IBookRepository
 
     public Book UpdateBook(Book book)
     {
-        var storedBook = GetBookById(book.UniqueIdentifier);
-        
-        if(storedBook is null)
+        if (!_books.ContainsKey(book.UniqueIdentifier))
             throw new UserOperationException(ErrorCodes.BookDoesNotExist, $"Book with identifier {book.UniqueIdentifier} doesn't exist");
-
-        if (ReferenceEquals(storedBook, book))
-        {
-            SaveState();
-            
-            return book;
-        }
-
-        storedBook.Author = book.Author;
-        storedBook.Title = book.Title;
-        storedBook.PublishDate = book.PublishDate;
-        storedBook.BookStatus =  book.BookStatus;
         
+        _books[book.UniqueIdentifier] = book;
         SaveState();
-        
-        return storedBook;
+        return book;
+
     }
 
     private void SaveState()

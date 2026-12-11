@@ -19,11 +19,12 @@ public class Menu
             { 5, new SearchBooksByAuthor(libraryService)},
             { 6, new BorrowBookCommand(libraryService) },
             { 7, new ReturnBookCommand(libraryService) },
-            { 8, new CloseAppCommand()}
+            { 8, new SimulateConcurrentUpdatingBookTitleCommand(libraryService) },
+            { 9, new CloseAppCommand()}
         };
     }
     
-    public void Run()
+    public async Task RunAsync()
     {
         while (true)
         {
@@ -38,7 +39,7 @@ public class Menu
                 continue;
             }
 
-            command.Execute();
+            await command.ExecuteAsync();
         }
     }
 

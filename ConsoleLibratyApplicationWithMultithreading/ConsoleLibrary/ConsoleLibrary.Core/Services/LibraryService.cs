@@ -18,11 +18,13 @@ public class LibraryService
 
     public ICollection<Book> GetAllBooks() => _bookRepository.GetBooks().ToList();
 
-    public Book AddBook(Book book)
+    public Book? GetBookById(string uniqueIdentifier) => _bookRepository.GetBookById(uniqueIdentifier);
+    
+    public async Task<Book> AddBookAsync(Book book)
     {
         try
         {
-            return _bookRepository.CreateBook(book);
+            return await _bookRepository.CreateBookAsync(book);
         }
         catch (Exception ex)
         {
@@ -35,11 +37,11 @@ public class LibraryService
 
     public Book? SearchBookByTitle(string title) => _bookRepository.GetBookByTitle(title);
 
-    public Book DeleteBook(string uniqueIdentifier)
+    public async Task<Book> DeleteBookAsync(string uniqueIdentifier)
     {
         try
         {
-            return _bookRepository.DeleteBook(uniqueIdentifier);
+            return await _bookRepository.DeleteBookAsync(uniqueIdentifier);
         }
         catch (Exception ex)
         {
@@ -48,7 +50,7 @@ public class LibraryService
         }
     }
 
-    public bool BorrowBook(string uniqueIdentifier)
+    public async Task<bool> BorrowBookAsync(string uniqueIdentifier)
     {
         var book = _bookRepository.GetBookById(uniqueIdentifier);
         if(book is null)
@@ -57,12 +59,12 @@ public class LibraryService
         var result = book.TryBorrow();
 
         if(result)
-            UpdateBook(book);
+            await UpdateBookAsync(book);
 
         return result;
     }
     
-    public bool ReturnBook(string uniqueIdentifier)
+    public async Task<bool> ReturnBook(string uniqueIdentifier)
     {
         var book = _bookRepository.GetBookById(uniqueIdentifier);
         if(book is null)
@@ -71,16 +73,17 @@ public class LibraryService
         var result = book.TryReturn();
         
         if(result)
-            UpdateBook(book);
+            await UpdateBookAsync(book);
 
         return result;
     }
 
-    private void UpdateBook(Book book)
+    public async Task<Book> UpdateBookAsync(Book book)
     {
         try
         {
-            _bookRepository.UpdateBook(book);
+            await _bookRepository.UpdateBookAsync(book);
+            return book;
         }
         catch (Exception ex)
         {

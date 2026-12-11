@@ -18,7 +18,7 @@ public class DeleteBookCommand : IMenuCommand
 
     public string Message => Titles.DeleteBookTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueIdToDeleteMessage, true);
         
@@ -27,7 +27,7 @@ public class DeleteBookCommand : IMenuCommand
         Book deletedBook;
         try
         {
-            deletedBook = _libraryService.DeleteBook(uniqueIdentifier);
+            deletedBook = await _libraryService.DeleteBookAsync(uniqueIdentifier);
         }
         catch (UserOperationException operationException)
         {

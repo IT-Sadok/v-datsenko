@@ -1,5 +1,4 @@
-﻿using ConsoleLibrary.Core.Constants;
-using ConsoleLibrary.Core.Exceptions;
+﻿using ConsoleLibrary.Core.Exceptions;
 using ConsoleLibrary.Core.Services;
 using ConsoleLibrary.UI;
 using Titles = ConsoleLibrary.Core.Constants.Constants.CommandTitles;
@@ -9,7 +8,6 @@ namespace ConsoleLibrary.Commands;
 
 public class SimulateConcurrentUpdatingBookTitleCommand : IMenuCommand
 {
-    private readonly SemaphoreSlim _semaphore = new(1, 1); 
     private readonly LibraryService _libraryService;
 
     public SimulateConcurrentUpdatingBookTitleCommand(LibraryService libraryService)
@@ -23,6 +21,15 @@ public class SimulateConcurrentUpdatingBookTitleCommand : IMenuCommand
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueId, true);
         var uniqueIdentifier = Console.ReadLine();
+        while(string.IsNullOrWhiteSpace(uniqueIdentifier))
+        {
+            ConsoleOutput.DisplayRedMessage(Messages.InputErrorMessage);
+            ConsoleOutput.DisplayMessage(Messages.PressAnyKeyToTryAgainMessage);
+            Console.ReadKey();
+            
+            ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueId, true);
+            uniqueIdentifier = Console.ReadLine();
+        }
         
         ConsoleOutput.DisplayMessage(Messages.EnterBookTitleMessage, true);
         var newTitle = Console.ReadLine();
@@ -32,7 +39,7 @@ public class SimulateConcurrentUpdatingBookTitleCommand : IMenuCommand
             Task[] tasks = new Task[100];
             for (var i = 0; i < 100; i++)
             {
-                tasks[i] = ChangeTitle(uniqueIdentifier, newTitle, i);
+                tasks[i] = _libraryService.ChangeTitle(uniqueIdentifier, $"{newTitle}{i}");
             }
             
             await Task.WhenAll(tasks);
@@ -47,23 +54,4 @@ public class SimulateConcurrentUpdatingBookTitleCommand : IMenuCommand
             Console.ReadKey();
         }
     }
-
-    private async Task ChangeTitle(string uniqueIdentifier, string newTitle, int index)
-    {
-        await _semaphore.WaitAsync();
-        try
-        {
-            var foundBook = _libraryService.GetBookById(uniqueIdentifier);
-
-            if (foundBook is null)
-                throw new UserOperationException(Constants.ErrorCodes.BookDoesNotExist, $"Book with identifier {uniqueIdentifier} doesn't exist");
-
-            foundBook.Title = $"{newTitle}{index}";
-            await _libraryService.UpdateBookAsync(foundBook);
-        }
-        finally
-        {
-            _semaphore.Release();
-        }
-    } 
 }

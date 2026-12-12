@@ -5,5 +5,5 @@ namespace ConsoleLibrary.Core.Storages;
 public interface IBookStorage
 {
     Dictionary<string, Book> LoadBooksFromFile();
-    void SaveBooksToFile(Dictionary<string, Book> books);
+    Task SaveBooksToFileAsync(Dictionary<string, Book> books);
 }

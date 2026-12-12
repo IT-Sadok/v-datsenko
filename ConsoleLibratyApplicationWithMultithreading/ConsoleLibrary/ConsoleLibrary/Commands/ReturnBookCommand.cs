@@ -17,7 +17,7 @@ public class ReturnBookCommand : IMenuCommand
 
     public string Message => Titles.ReturnBookTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookUniqueIdToReturnMessage, true);
         
@@ -25,7 +25,7 @@ public class ReturnBookCommand : IMenuCommand
         
         bool result;
         try{
-            result = _libraryService.ReturnBook(uniqueIdentifier);
+            result = await _libraryService.ReturnBook(uniqueIdentifier);
         }
         catch (UserOperationException operationException)
         {

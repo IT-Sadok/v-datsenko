@@ -17,10 +17,7 @@ public class LibraryApplication
         InitializeBooks();
     }
 
-    public void Run()
-    {
-        _menu.Run();
-    }
+    public Task RunAsync() => _menu.RunAsync();
 
     void InitializeBooks()
     {
@@ -29,7 +26,7 @@ public class LibraryApplication
         if(books.Any())
             return;
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "Harry Potter and the Philosopher's Stone",
@@ -37,7 +34,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1997, 6, 26)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "Harry Potter and the Chamber of Secrets",
@@ -45,7 +42,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1998, 7, 2)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "Harry Potter and the Prisoner of Azkaban",
@@ -53,7 +50,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1999, 7, 8)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "The Hobbit",
@@ -61,7 +58,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1937, 9, 21)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "The Fellowship of the Ring",
@@ -69,7 +66,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1954, 7, 29)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "1984",
@@ -77,7 +74,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1949, 6, 8)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "Animal Farm",
@@ -85,7 +82,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1945, 8, 17)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "The Great Gatsby",
@@ -93,7 +90,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(1925, 4, 10)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "The Hunger Games",
@@ -101,7 +98,7 @@ public class LibraryApplication
             PublishDate = new DateOnly(2008, 9, 14)
         });
         
-        _libraryService.AddBook(new Book()
+        _libraryService.AddBookAsync(new Book()
         {
             UniqueIdentifier = Guid.NewGuid().ToString(),
             Title = "The Da Vinci Code",

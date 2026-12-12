@@ -16,7 +16,7 @@ public class SearchBookByTitleCommand : IMenuCommand
 
     public string Message => Titles.SearchBookByTitleTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         ConsoleOutput.DisplayMessage(Messages.EnterBookTitleToSearchMessage, true);
         

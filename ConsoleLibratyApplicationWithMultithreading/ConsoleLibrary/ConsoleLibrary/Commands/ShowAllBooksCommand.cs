@@ -16,7 +16,7 @@ public class ShowAllBooksCommand : IMenuCommand
 
     public string Message => Titles.ShowAllBooksTitle;
 
-    public void Execute()
+    public async Task ExecuteAsync()
     {
         var books =  _libraryService.GetAllBooks();
         ConsoleOutput.DisplayBooks(books);

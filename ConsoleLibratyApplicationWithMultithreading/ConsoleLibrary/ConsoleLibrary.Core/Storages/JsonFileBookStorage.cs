@@ -37,9 +37,9 @@ public class JsonFileBookStorage : IBookStorage
         }
     }
 
-    public void SaveBooksToFile(Dictionary<string, Book> books)
+    public async Task SaveBooksToFileAsync(Dictionary<string, Book> books)
     {
         using FileStream createStream = File.Create(FilePath);
-        JsonSerializer.Serialize(createStream, books);
+        await JsonSerializer.SerializeAsync(createStream, books);
     }
 }
